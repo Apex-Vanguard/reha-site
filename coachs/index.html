@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tarifs pour les coachs · Reha</title>
+<meta name="description" content="Reha, l'app des coachs sportifs : programmes, séances, suivi et messagerie pour tous tes clients. Clients illimités, app gratuite pour tes coachés, 7 jours d'essai.">
+<meta property="og:title" content="Reha · Ton coaching, enfin centralisé.">
+<meta property="og:description" content="Programmes, séances, suivi et messagerie : tout ton coaching dans une seule app, pour tous tes clients.">
+<meta property="og:image" content="https://reha.coach/dino.png">
+<meta property="og:url" content="https://reha.coach/coachs/">
+<style>
+/* Page business « pour les coachs » : reprise de la maquette « Tarifs Reha » validée le 19 oct. 2026.
+   Même identité que le reste du site : nuit verte + émeraude, police système (pas de police externe,
+   pour ne rien charger depuis Google = rien à déclarer côté RGPD). */
+:root {
+  --bg: #040D0B;
+  --surface: rgba(16, 34, 29, 0.72);
+  --surface-solid: #0E1F1A;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(18, 214, 160, 0.35);
+  --text: #EEF3F1;
+  --muted: #8FA59D;
+  --accent: #12D6A0;
+  --on-accent: #02130E;
+  --accent-soft: rgba(18, 214, 160, 0.12);
+  --font: -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.5; overflow-x: hidden; }
+a { color: var(--accent); font-weight: 600; text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; }
+.fond { position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(45% 40% at 50% 8%, rgba(18,214,160,.20), transparent 70%),
+    radial-gradient(30% 30% at 85% 60%, rgba(18,214,160,.07), transparent 70%),
+    radial-gradient(30% 30% at 10% 80%, rgba(18,214,160,.06), transparent 70%); }
+.wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding-block: 18px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* En-tête : logo à gauche (retour à l'accueil), contact à droite */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 56px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; color: var(--text); }
+.logo:hover { text-decoration: none; }
+.logo img { width: 36px; height: 36px; object-fit: contain; }
+.nav-contact { font-size: 14px; color: var(--muted); font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; }
+.nav-contact:hover { color: var(--text); text-decoration: none; border-color: var(--line-strong); }
+
+/* Accroche */
+.hero { text-align: center; display: grid; gap: 14px; justify-items: center; margin-bottom: 34px; }
+h1 { font-size: clamp(36px, 7vw, 64px); line-height: 1.02; margin: 0; letter-spacing: -0.035em; font-weight: 800; text-wrap: balance; }
+h1 em { font-style: normal; background: linear-gradient(90deg, #12D6A0, #7CF2CC); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { margin: 0; color: var(--muted); font-size: 17px; max-width: 42ch; }
+
+/* Sélecteurs */
+.selecteurs { display: grid; justify-items: center; gap: 12px; margin-bottom: 26px; }
+.seg { display: inline-flex; gap: 4px; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 999px; padding: 4px; max-width: 100%; }
+.seg button { font: 600 14px var(--font); color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 9px 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.seg .bonus { font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 2px 7px; }
+.seg button[aria-pressed="true"] .bonus { background: var(--accent); color: var(--on-accent); }
+@media (max-width: 460px) { .seg button { padding: 8px 10px; font-size: 13px; } .seg .bonus { display: none; } }
+
+/* Carte de prix */
+.carte { position: relative; max-width: 620px; margin: 0 auto; border-radius: 28px; padding: 32px; display: grid; gap: 22px;
+  background: var(--surface); border: 1px solid var(--line-strong); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 30px 80px -30px rgba(18,214,160,.35); }
+@media (max-width: 480px) { .carte { padding: 24px 20px; } }
+.carte-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.nom { font-weight: 700; font-size: 17px; }
+.lancement { font-size: 12px; font-weight: 700; color: var(--on-accent); background: var(--accent); border-radius: 999px; padding: 4px 10px; letter-spacing: .02em; white-space: nowrap; }
+.prix { display: grid; gap: 6px; }
+.periode { justify-self: start; font-size: 13px; font-weight: 700; color: var(--accent); }
+.montant { display: flex; align-items: baseline; gap: 6px; }
+.montant .chiffre { font-size: clamp(56px, 12vw, 76px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.montant .par { color: var(--muted); font-weight: 600; font-size: 17px; }
+.sous-prix { color: var(--muted); font-size: 14px; }
+.sous-prix strong { color: var(--text); font-weight: 600; }
+
+/* Mini frise du prix (mois 1-6 → 7-12 → ensuite) */
+.frise { display: flex; align-items: center; font-size: 13px; }
+.palier { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.palier .p { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+.palier .p small { font-size: 11px; font-weight: 600; color: var(--muted); }
+.palier .q { color: var(--muted); font-size: 12px; }
+.palier.actif .p { color: var(--accent); }
+.fleche { color: var(--muted); padding: 0 10px; flex: none; }
+
+/* Équipe (Head coach) */
+.equipe { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+.equipe .lib { font-weight: 600; font-size: 14px; }
+.equipe .lib small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; }
+.stepper { display: inline-flex; align-items: center; gap: 4px; }
+.stepper button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--text); font: 600 18px var(--font); cursor: pointer; line-height: 1; }
+.stepper button:disabled { opacity: .35; cursor: default; }
+.stepper output { min-width: 32px; text-align: center; font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; }
+.degressif { display: grid; gap: 8px; margin-top: -8px; }
+.deg-titre { font-size: 12px; font-weight: 600; color: var(--muted); }
+.deg-tranches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.tranche { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; display: grid; gap: 1px; min-width: 0; opacity: .55; }
+.tranche.active { opacity: 1; border-color: var(--line-strong); background: var(--accent-soft); }
+.tranche .t-prix { font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
+.tranche .t-lib { font-size: 11.5px; color: var(--muted); }
+.tranche .t-nb { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+.t-haut { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.t-pc { font-size: 11.5px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 1px 7px; }
+
+.cta { font: 700 16px var(--font); background: var(--accent); color: var(--on-accent); border: 0; border-radius: 16px; padding: 16px; cursor: pointer; width: 100%; transition: transform .15s, filter .15s; text-align: center; }
+.cta:hover { filter: brightness(1.08); transform: translateY(-1px); text-decoration: none; }
+.rassure { text-align: center; color: var(--muted); font-size: 13px; margin-top: -10px; }
+
+/* Ce qui est inclus */
+.inclus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 10px 14px; padding-top: 18px; border-top: 1px solid var(--line); }
+@media (max-width: 580px) { .inclus { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-flow: row; } }
+.inclus .item { display: flex; gap: 10px; align-items: center; font-size: 14px; min-width: 0; white-space: nowrap; }
+.inclus svg { flex: none; width: 18px; height: 18px; color: var(--accent); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Bandeau parrainage */
+.parrain { max-width: 620px; margin: 18px auto 0; display: flex; align-items: center; gap: 14px; border: 1px dashed var(--line-strong); border-radius: 18px; padding: 14px 18px; }
+.parrain .ico { flex: none; width: 38px; height: 38px; border-radius: 12px; background: var(--accent-soft); display: grid; place-items: center; color: var(--accent); }
+.parrain p { margin: 0; font-size: 14px; color: var(--muted); }
+.parrain strong { color: var(--text); }
+
+/* FAQ */
+.faq { max-width: 640px; margin: 72px auto 0; display: grid; gap: 4px; }
+.faq h2 { text-align: center; font-size: 26px; letter-spacing: -0.02em; margin: 0 0 14px; }
+details { border-bottom: 1px solid var(--line); padding: 16px 4px; }
+summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--accent); font-size: 20px; line-height: 1; }
+details[open] summary::after { content: "–"; }
+details p { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+
+/* Appel final */
+.final { margin: 72px auto 0; text-align: center; display: grid; gap: 16px; justify-items: center; }
+.final h2 { margin: 0; font-size: clamp(26px, 4vw, 38px); letter-spacing: -0.03em; text-wrap: balance; max-width: 18ch; }
+.final .cta { width: auto; padding: 15px 30px; }
+.contact { color: var(--muted); font-size: 13px; }
+
+/* Pied de page commun au site */
+footer { max-width: 640px; margin: 64px auto 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; text-align: center; }
+footer a { margin: 0 6px; }
+
+/* Fenêtre « Demander mon essai » : récap de la formule + envoi par e-mail (pas de paiement en ligne pour l'instant) */
+.voile { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: grid; place-items: end center; z-index: 10;
+  padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 700px) { .voile { place-items: center; } }
+.fenetre { width: min(440px, 100%); background: var(--surface-solid); border: 1px solid var(--line); border-radius: 24px 24px 0 0; padding: 24px; display: grid; gap: 14px; max-height: 92vh; overflow: auto; }
+@media (min-width: 700px) { .fenetre { border-radius: 24px; } }
+.fenetre h2 { margin: 0; font-size: 18px; }
+.ligne-p { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ligne-p span:last-child { white-space: nowrap; }
+.ligne-p.total { font-size: 17px; font-weight: 800; border-top: 1px solid var(--line); padding-top: 12px; }
+.champ input { width: 100%; font: 600 14px var(--font); color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; text-transform: uppercase; }
+.petit { font-size: 12px; color: var(--muted); }
+.entete-fenetre { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.fermer { background: transparent; border: 0; color: var(--muted); font-size: 26px; cursor: pointer; line-height: 1; padding: 0 4px; }
+button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
+</style>
+</head>
+<body>
+<div class="fond" aria-hidden="true"></div>
+<div class="wrap">
+  <nav class="nav">
+    <a class="logo" href="/"><img src="/dino.png" alt="">Reha</a>
+    <a class="nav-contact" href="mailto:contact@reha.coach">Nous écrire</a>
+  </nav>
+
+  <header class="hero">
+    <h1>Ton coaching, <em>enfin centralisé.</em></h1>
+    <p>Programmes, séances, suivi et messagerie : tout ton coaching dans une seule app, pour tous tes clients.</p>
+  </header>
+
+  <div class="selecteurs">
+    <div class="seg" role="group" aria-label="Pour qui">
+      <button type="button" data-qui="solo" aria-pressed="true">Coach</button>
+      <button type="button" data-qui="equipe" aria-pressed="false">Head coach</button>
+    </div>
+    <div class="seg" role="group" aria-label="Facturation">
+      <button type="button" data-duree="mois" aria-pressed="true">Mensuel</button>
+      <button type="button" data-duree="trim" aria-pressed="false">Trimestriel <span class="bonus">1 mois offert</span></button>
+      <button type="button" data-duree="an" aria-pressed="false">Annuel <span class="bonus">2 mois offerts</span></button>
+    </div>
+  </div>
+
+  <div class="carte">
+    <div class="carte-haut"><span class="nom" id="nom"></span><span class="lancement">Offre de lancement</span></div>
+
+    <div class="equipe" id="equipe" hidden>
+      <span class="lib">Coachs dans ton équipe<small>toi compris</small></span>
+      <div class="stepper">
+        <button type="button" id="moins" aria-label="Retirer un coach">−</button>
+        <output id="nb" aria-live="polite">2</output>
+        <button type="button" id="plus" aria-label="Ajouter un coach">+</button>
+      </div>
+    </div>
+    <div class="degressif" id="degressif" hidden>
+      <span class="deg-titre">Prix par licence, pendant les 6 premiers mois</span>
+      <div class="deg-tranches" id="deg-tranches"></div>
+    </div>
+
+    <div class="prix">
+      <span class="periode">Pendant les 6 premiers mois</span>
+      <div class="montant"><span class="chiffre" id="chiffre"></span><span class="par">/ mois</span></div>
+      <div class="sous-prix" id="sous-prix"></div>
+    </div>
+
+    <div class="frise" id="frise"></div>
+
+    <button type="button" class="cta" data-ouvrir>Essayer 7 jours gratuits</button>
+    <div class="rassure">Sans engagement en mensuel · prix TTC</div>
+
+    <!-- Ce qui est inclus : une seule grille, sans catégories ; pictos au trait 1,8 dans le style de l'app -->
+    <div class="inclus">
+      <div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.3-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg>Clients illimités</div>
+      <div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8.5 15l2.3 2.2 4.7-4.7"/></svg>Tes programmes</div>
+      <div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="3" height="10" rx="1"/><rect x="16" y="7" width="3" height="10" rx="1"/><path d="M8 12h8M2.5 10v4M21.5 10v4"/></svg>Tes séances et tes exercices</div>
+      <div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 4 8-9M14 7h6v6"/></svg>Le suivi de tes clients</div>
+      <div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20.5l1.3-4.8A8 8 0 1 1 21 12z"/></svg>Messagerie intégrée</div>
+      <div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></svg>450+ exercices par défaut</div>
+      <div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Séances modèles à adapter</div>
+      <div class="item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h12M4 14h9M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></svg>App gratuite pour tes clients</div>
+    </div>
+  </div>
+
+  <!-- Parrainage RETIRÉ le 15 déc. 2026 (décision Julien) : à remettre quand le système sera automatisé.
+       Ancien texte : « Parraine un coach : -30 € pour lui, 10 % de son abonnement crédités pour toi pendant 1 an. » -->
+
+  <section class="faq">
+    <h2>Questions fréquentes</h2>
+    <details><summary>Comment se passe l'essai ?</summary><p>Tu nous envoies ta demande, on crée ton espace coach et tu testes Reha pendant 7 jours, sans rien payer. Tu ne t'abonnes que si l'app te convient.</p></details>
+    <details><summary>Est-ce que je m'engage ?</summary><p>En mensuel, non : tu arrêtes quand tu veux, sur simple e-mail. En trimestriel ou annuel, tu paies d'avance et tu gagnes des mois offerts.</p></details>
+    <details><summary>Et après l'offre de lancement ?</summary><p>Après 12 mois, tu passes au tarif normal : 120 € par mois, 330 € par trimestre ou 1 200 € par an. On te prévient un mois avant.</p></details>
+    <details><summary>Mes clients paient-ils l'app ?</summary><p>Non, jamais. Ils la téléchargent gratuitement sur l'App Store ou Google Play et te rejoignent avec ton code.</p></details>
+    <details><summary>Comment marche l'offre Head coach ?</summary><p>Une seule facture pour toi et tes coachs, dès 1 coach en plus de toi. Chaque licence en plus coûte moins cher : 102 € de la 2e à la 5e, 90 € dès la 6e. Chaque coach garde son espace, ses clients et ses données.</p></details>
+    <details><summary>Les prix sont HT ou TTC ?</summary><p>TTC, TVA comprise. Ta facture détaille le HT et la TVA.</p></details>
+  </section>
+
+  <section class="final">
+    <h2>Prêt à simplifier ton coaching ?</h2>
+    <button type="button" class="cta" data-ouvrir>Essayer 7 jours gratuits</button>
+    <div class="contact">Une question ? <a href="mailto:contact@reha.coach">contact@reha.coach</a></div>
+  </section>
+
+  <footer>
+    Reha · <a href="/">reha.coach</a> · <a href="/cgu.html">CGU</a> · <a href="/politique-confidentialite.html">Confidentialité</a> · <a href="/mentions-legales.html">Mentions légales</a>
+  </footer>
+</div>
+
+<div class="voile" id="voile" hidden>
+  <div class="fenetre" role="dialog" aria-modal="true" aria-labelledby="titre-fenetre">
+    <div class="entete-fenetre">
+      <h2 id="titre-fenetre">Ton essai gratuit Reha</h2>
+      <button type="button" class="fermer" id="fermer" aria-label="Fermer">×</button>
+    </div>
+    <div class="ligne-p"><span id="f-formule"></span><span id="f-prix"></span></div>
+    <div class="ligne-p total"><span>Premier paiement, après 7 jours d'essai</span><span id="f-total"></span></div>
+    <div class="petit" id="f-suite"></div>
+    <a class="cta" id="envoyer" href="mailto:contact@reha.coach">Envoyer ma demande</a>
+    <div class="petit">Ta messagerie s'ouvre avec ta formule déjà écrite : ajoute ton nom et ton téléphone, on crée ton espace coach et on te recontacte sous 48 h. Rien n'est payé maintenant.</div>
+  </div>
+</div>
+
+<script>
+// Grille validée par Julien le 19 oct. 2026 (TTC) :
+// prix/mois = plein tarif × (1 − lancement) × (1 − engagement)
+// Lancement : mois 1-6 −50 %, mois 7-12 −25 %, ensuite plein tarif (120 €).
+// Engagement : mensuel 0, trimestriel −1/12 (1 mois offert), annuel −2/12 (2 mois offerts), dès la 1re année.
+// Head coach : 1re licence 120 €, 2e à 5e 102 €, 6e et + 90 €, dès le 1er mois, cumulé avec le reste.
+const PLEIN = 120, L1 = 60, L2 = 90;
+const MOIS = { mois: 1, trim: 3, an: 12 }, REMISE = { mois: 0, trim: 1 / 12, an: 2 / 12 };
+const $ = (id) => document.getElementById(id);
+// Montant en euros : sans décimales quand c'est rond, sinon 2 décimales (ex. 82,50 €)
+const eur = (n) => (Math.abs(n - Math.round(n)) < 0.005 ? Math.round(n).toLocaleString('fr-FR') : n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + ' €';
+let qui = 'solo', duree = 'mois', n = 2;
+
+const licences = () => (qui === 'equipe' ? n : 1);
+// Prix plein d'une équipe de k coachs, par tranches
+const equipeMois = (k) => 120 + 102 * Math.min(Math.max(k - 1, 0), 4) + 90 * Math.max(k - 5, 0);
+const pleinMensuel = () => (qui === 'equipe' ? equipeMois(n) : PLEIN);
+// Équivalent mensuel des 3 paliers : mois 1-6, mois 7-12, ensuite
+function paliers() {
+  const r = 1 - REMISE[duree], base = pleinMensuel();
+  return [base * (L1 / PLEIN) * r, base * (L2 / PLEIN) * r, base * r];
+}
+const palier = (q, p, actif) => `<div class="palier${actif ? ' actif' : ''}"><span class="p">${eur(p)} <small>/ mois</small></span><span class="q">${q}</span></div>`;
+
+function rendre() {
+  const [p1, p2, p3] = paliers(), k = licences();
+  $('nom').textContent = qui === 'equipe' ? `Reha Équipe · ${k} coachs` : 'Reha Coach';
+  $('equipe').hidden = qui !== 'equipe';
+  $('degressif').hidden = qui !== 'equipe';
+  $('nb').textContent = n;
+  $('moins').disabled = n <= 2;
+  $('plus').disabled = n >= 30;
+  if (qui === 'equipe') {
+    const r = 1 - REMISE[duree];
+    const T = [['1re licence', 1, 1, 120, 0], ['2e à 5e', 2, 5, 102, 15], ['6e et +', 6, 99, 90, 25]];
+    $('deg-tranches').innerHTML = T.map(([lib, a, b, prix, pc]) => {
+      const nbT = Math.max(0, Math.min(n, b) - a + 1);
+      return `<div class="tranche${nbT ? ' active' : ''}"><span class="t-haut"><span class="t-prix">${eur(prix * (L1 / PLEIN) * r)} <small class="t-lib">/ mois</small></span>${pc ? `<span class="t-pc">-${pc} %</span>` : ''}</span><span class="t-lib">${lib}</span>${nbT ? `<span class="t-nb">× ${nbT}</span>` : ''}</div>`;
+    }).join('');
+  }
+  $('chiffre').textContent = eur(p1);
+  if (duree === 'an') {
+    $('sous-prix').innerHTML = `<strong>${eur((p1 + p2) * 6)}</strong> facturés pour la 1re année, puis ${eur(p3 * 12)} / an`;
+  } else if (duree === 'trim') {
+    $('sous-prix').innerHTML = `<strong>${eur(p1 * 3)}</strong> facturés par trimestre, 1 mois offert par an`;
+  } else {
+    $('sous-prix').innerHTML = qui === 'equipe' ? `soit ${eur(p1 / k)} / mois par coach, sans engagement` : `au lieu de ${eur(PLEIN)} / mois, sans engagement`;
+  }
+  $('frise').innerHTML = palier('Mois 1 à 6', p1, true) + '<span class="fleche">→</span>' + palier('Mois 7 à 12', p2, false) + '<span class="fleche">→</span>' + palier('Ensuite', p3, false);
+  document.querySelectorAll('[data-duree]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.duree === duree)));
+  document.querySelectorAll('[data-qui]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.qui === qui)));
+  rendreFenetre();
+}
+
+// Récap de la fenêtre + e-mail pré-rempli avec la formule choisie
+function rendreFenetre() {
+  const [p1, p2, p3] = paliers(), k = licences();
+  const premier = duree === 'an' ? (p1 + p2) * 6 : p1 * MOIS[duree];
+  const nomDuree = { mois: 'mensuel', trim: 'trimestriel', an: 'annuel' }[duree];
+  const formule = `${qui === 'equipe' ? `Reha Équipe (${k} coachs)` : 'Reha Coach'} · ${nomDuree}`;
+  const suite = duree === 'an'
+    ? `Ensuite ${eur(p3 * 12)} par an.`
+    : `Puis ${eur(p1 * MOIS[duree])} jusqu'au 6e mois, ${eur(p2 * MOIS[duree])} jusqu'au 12e, puis ${eur(p3 * MOIS[duree])} par ${duree === 'trim' ? 'trimestre' : 'mois'}.`;
+  $('f-formule').textContent = formule;
+  $('f-prix').textContent = eur(premier);
+  $('f-total').textContent = eur(premier);
+  $('f-suite').textContent = suite;
+  const corps = [
+    'Bonjour,', '',
+    "Je souhaite essayer Reha pendant 7 jours.", '',
+    `Formule : ${formule}`,
+    `Premier paiement après l'essai : ${eur(premier)}`,
+    '',
+    'Nom :', 'Téléphone :', 'Nombre de clients suivis :', '',
+    'Merci !',
+  ].filter((l) => l !== null).join('\n');
+  $('envoyer').href = 'mailto:contact@reha.coach?subject=' + encodeURIComponent('Essai gratuit Reha · ' + formule) + '&body=' + encodeURIComponent(corps);
+}
+
+document.querySelectorAll('[data-duree]').forEach((b) => b.addEventListener('click', () => { duree = b.dataset.duree; rendre(); }));
+document.querySelectorAll('[data-qui]').forEach((b) => b.addEventListener('click', () => { qui = b.dataset.qui; rendre(); }));
+$('moins').addEventListener('click', () => { n = Math.max(2, n - 1); rendre(); });
+$('plus').addEventListener('click', () => { n = Math.min(30, n + 1); rendre(); });
+const fermer = () => { $('voile').hidden = true; };
+document.querySelectorAll('[data-ouvrir]').forEach((b) => b.addEventListener('click', () => { $('voile').hidden = false; $('envoyer').focus(); }));
+$('fermer').addEventListener('click', fermer);
+$('voile').addEventListener('click', (e) => { if (e.target === $('voile')) fermer(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fermer(); });
+rendre();
+</script>
+</body>
+</html>
