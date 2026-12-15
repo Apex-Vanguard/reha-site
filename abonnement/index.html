@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gérer mon abonnement · Reha</title>
+<meta name="description" content="Résilier ton abonnement coach Reha, changer de carte ou obtenir tes factures.">
+<style>
+  /* Même identité que la page Support : nuit verte + émeraude. */
+  :root {
+    --bg: #050F0D;
+    --bg-aurora1: rgba(77, 223, 184, 0.16);
+    --bg-aurora2: rgba(18, 214, 160, 0.08);
+    --text: #E7E9EA;
+    --text-2: #9BA3AC;
+    --card: rgba(21, 23, 26, 0.52);
+    --border: rgba(255, 255, 255, 0.14);
+    --accent: #12D6A0;
+    --on-accent: #02130E;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(640px 420px at 12% -8%, var(--bg-aurora1), transparent 65%),
+      radial-gradient(720px 480px at 100% 4%, var(--bg-aurora2), transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 44px 22px 80px; }
+  .kicker { color: var(--accent); font-size: 13px; font-weight: 800; letter-spacing: 2px; }
+  h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.4px; margin: 8px 0 4px; text-wrap: balance; }
+  .meta { color: var(--text-2); font-size: 13.5px; margin: 0 0 30px; }
+  h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.2px; margin: 36px 0 10px; text-wrap: balance; }
+  p { margin: 10px 0; }
+  ul { margin: 10px 0; padding-left: 22px; }
+  li { margin: 6px 0; }
+  li::marker { color: var(--accent); }
+  a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+  .brief { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px 22px; }
+  .brief h2 { margin-top: 2px; }
+  .bouton { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 700; border-radius: 14px; padding: 13px 22px; margin: 8px 0 4px; }
+  .bouton:hover, .bouton:focus-visible { text-decoration: none; filter: brightness(1.08); }
+  .petit { color: var(--text-2); font-size: 13.5px; }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--text-2); font-size: 13.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">REHA · ESPACE COACH</div>
+  <h1>Gérer mon abonnement</h1>
+  <p class="meta">Résilier, changer de carte ou obtenir tes factures.</p>
+
+  <!-- Résiliation AUTOMATIQUE (décision Julien, 15 déc. 2026) : le bouton ouvre la page de connexion
+       du portail client Stripe. ⚠️ À FAIRE quand le compte Stripe de la SAS existera : remplacer
+       LIEN_PORTAIL_STRIPE par le « lien de connexion » du portail client (Stripe → Paramètres → Portail client).
+       Ne PAS publier cette page avant. -->
+  <div class="brief">
+    <h2>Résilier mon abonnement</h2>
+    <p>Tu gères tout toi-même, en ligne. Connecte-toi avec l'e-mail de ton compte coach, puis clique sur « Résilier ».</p>
+    <a class="bouton" href="LIEN_PORTAIL_STRIPE">Accéder à mon abonnement</a>
+    <p class="petit">Au même endroit : changer de carte ou de formule, télécharger tes factures.</p>
+  </div>
+
+  <h2>Quand mon abonnement s'arrête-t-il ?</h2>
+  <ul>
+    <li><strong>Pendant l'essai gratuit</strong> : tu n'es jamais débité.</li>
+    <li><strong>En mensuel</strong> : l'accès continue jusqu'à la fin du mois déjà payé, puis s'arrête. Le mois en cours n'est pas remboursé.</li>
+    <li><strong>En trimestriel ou annuel</strong> : tu as payé d'avance, l'accès continue jusqu'au bout de la période payée, puis s'arrête.</li>
+  </ul>
+
+  <h2>Et mes clients ?</h2>
+  <p>Ils gardent leurs programmes et leur historique. Ils peuvent rejoindre un autre coach quand ils le souhaitent, et l'app reste gratuite pour eux.</p>
+
+  <h2>Je veux revenir</h2>
+  <p>Tu peux te réabonner à tout moment depuis la page <a href="/coachs/">Offre coachs</a>, ou en nous écrivant.</p>
+
+  <footer>
+    Reha · <a href="/">reha.coach</a> · <a href="/coachs/">Offre coachs</a> · <a href="/cgu.html">CGU</a> · <a href="/politique-confidentialite.html">Confidentialité</a> · <a href="/mentions-legales.html">Mentions légales</a>
+  </footer>
+</div>
+</body>
+</html>
