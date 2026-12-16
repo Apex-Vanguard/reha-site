@@ -143,7 +143,7 @@ details p { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
 footer { max-width: 640px; margin: 64px auto 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; text-align: center; }
 footer a { margin: 0 6px; }
 
-/* Fenêtre « Demander mon essai » : récap de la formule + envoi par e-mail (pas de paiement en ligne pour l'instant) */
+/* Fenêtre « Demander mon essai » : récap de la formule + lien Stripe (Coach mensuel) ou envoi par e-mail (autres formules) */
 .voile { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: grid; place-items: end center; z-index: 10;
   padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 @media (min-width: 700px) { .voile { place-items: center; } }
@@ -231,7 +231,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 
   <section class="faq">
     <h2>Questions fréquentes</h2>
-    <details><summary>Comment se passe l'essai ?</summary><p>Tu nous envoies ta demande, on crée ton espace coach et tu testes Reha pendant 7 jours, sans rien payer. Tu ne t'abonnes que si l'app te convient.</p></details>
+    <details><summary>Comment se passe l'essai ?</summary><p>En formule mensuelle, tu démarres en ligne : tu enregistres ta carte ou ton IBAN, mais rien n'est débité pendant 7 jours. On crée ton espace coach et tu testes Reha. Si l'app ne te convient pas, résilie avant la fin de l'essai : tu ne paies rien. Pour les autres formules, envoie-nous ta demande.</p></details>
     <details><summary>Est-ce que je m'engage ?</summary><p>En mensuel, non : tu arrêtes quand tu veux, en un clic. En trimestriel ou annuel, tu paies d'avance et tu gagnes des mois offerts.</p></details>
     <details><summary>Comment résilier ?</summary><p>Tout se passe sur la page <a href="/abonnement/">Gérer mon abonnement</a>. Pendant l'essai, tu n'es jamais débité. Ensuite, l'accès continue jusqu'à la fin de la période déjà payée. Tes clients gardent leurs programmes.</p></details>
     <details><summary>Et après l'offre de lancement ?</summary><p>Après 12 mois, tu passes au tarif normal : 120 € par mois, 330 € par trimestre ou 1 200 € par an. On te prévient un mois avant.</p></details>
@@ -261,7 +261,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
     <div class="ligne-p total"><span>Premier paiement, après 7 jours d'essai</span><span id="f-total"></span></div>
     <div class="petit" id="f-suite"></div>
     <a class="cta" id="envoyer" href="mailto:contact@reha.coach">Envoyer ma demande</a>
-    <div class="petit">Ta messagerie s'ouvre avec ta formule déjà écrite : ajoute ton nom et ton téléphone, on crée ton espace coach et on te recontacte sous 48 h. Rien n'est payé maintenant.</div>
+    <div class="petit" id="f-aide"></div>
   </div>
 </div>
 
@@ -272,6 +272,8 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 // Engagement : mensuel 0, trimestriel −1/12 (1 mois offert), annuel −2/12 (2 mois offerts), dès la 1re année.
 // Head coach : 1re licence 120 €, 2e à 5e 102 €, 6e et + 90 €, dès le 1er mois, cumulé avec le reste.
 const PLEIN = 120, L1 = 60, L2 = 90;
+// Lien de paiement Stripe « Licence Reha – Coach », 60 €/mois + 7 jours d'essai (créé le 15 déc. 2026)
+const LIEN_ESSAI_STRIPE = 'https://buy.stripe.com/cNifZia1y4B14Hd6zdfjG00';
 const MOIS = { mois: 1, trim: 3, an: 12 }, REMISE = { mois: 0, trim: 1 / 12, an: 2 / 12 };
 const $ = (id) => document.getElementById(id);
 // Montant en euros : sans décimales quand c'est rond, sinon 2 décimales (ex. 82,50 €)
@@ -341,7 +343,17 @@ function rendreFenetre() {
     'Nom :', 'Téléphone :', 'Nombre de clients suivis :', '',
     'Merci !',
   ].filter((l) => l !== null).join('\n');
-  $('envoyer').href = 'mailto:contact@reha.coach?subject=' + encodeURIComponent('Essai gratuit Reha · ' + formule) + '&body=' + encodeURIComponent(corps);
+  // Reha Coach en MENSUEL = paiement en ligne Stripe (essai 7 j, carte ou IBAN, rien débité pendant l'essai).
+  // Les autres formules (trimestriel, annuel, Équipe) n'ont pas encore de lien Stripe : demande par e-mail.
+  if (qui === 'solo' && duree === 'mois') {
+    $('envoyer').href = LIEN_ESSAI_STRIPE;
+    $('envoyer').textContent = 'Commencer mon essai gratuit';
+    $('f-aide').textContent = "Paiement sécurisé par Stripe. Rien n'est débité pendant les 7 jours d'essai, et tu peux résilier en ligne à tout moment. On crée ton espace coach sous 24 h.";
+  } else {
+    $('envoyer').href = 'mailto:contact@reha.coach?subject=' + encodeURIComponent('Essai gratuit Reha · ' + formule) + '&body=' + encodeURIComponent(corps);
+    $('envoyer').textContent = 'Envoyer ma demande';
+    $('f-aide').textContent = "Ta messagerie s'ouvre avec ta formule déjà écrite : ajoute ton nom et ton téléphone, on crée ton espace coach et on te recontacte sous 48 h. Rien n'est payé maintenant.";
+  }
 }
 
 document.querySelectorAll('[data-duree]').forEach((b) => b.addEventListener('click', () => { duree = b.dataset.duree; rendre(); }));
