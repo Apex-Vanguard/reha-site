@@ -143,7 +143,7 @@ details p { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
 footer { max-width: 640px; margin: 64px auto 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; text-align: center; }
 footer a { margin: 0 6px; }
 
-/* Fenêtre « Demander mon essai » : récap de la formule + lien Stripe (Coach mensuel) ou envoi par e-mail (autres formules) */
+/* Fenêtre « Demander mon essai » : récap de la formule + paiement Stripe (toutes les formules) */
 .voile { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: grid; place-items: end center; z-index: 10;
   padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 @media (min-width: 700px) { .voile { place-items: center; } }
@@ -260,7 +260,7 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
     <div class="ligne-p"><span id="f-formule"></span><span id="f-prix"></span></div>
     <div class="ligne-p total"><span>Premier paiement, après 7 jours d'essai</span><span id="f-total"></span></div>
     <div class="petit" id="f-suite"></div>
-    <a class="cta" id="envoyer" href="mailto:contact@reha.coach">Envoyer ma demande</a>
+    <a class="cta" id="envoyer" href="#" role="button">Commencer mon essai gratuit</a>
     <div class="petit" id="f-aide"></div>
   </div>
 </div>
@@ -272,12 +272,15 @@ button:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visibl
 // Engagement : mensuel 0, trimestriel −1/12 (1 mois offert), annuel −2/12 (2 mois offerts), dès la 1re année.
 // Head coach : 1re licence 120 €, 2e à 5e 102 €, 6e et + 90 €, dès le 1er mois, cumulé avec le reste.
 const PLEIN = 120, L1 = 60, L2 = 90;
-// Lien de paiement Stripe « Licence Reha – Coach », 60 €/mois + 7 jours d'essai (créé le 15 déc. 2026)
-const LIEN_ESSAI_STRIPE = 'https://buy.stripe.com/cNifZia1y4B14Hd6zdfjG00';
+// Paiement : la fonction serveur « stripe-paiement » (Supabase) ouvre la page Stripe de la formule choisie
+// (essai 7 jours, carte obligatoire). Les paliers 60 → 90 → 120 € sont ensuite programmés automatiquement.
+const FONCTION_PAIEMENT = 'https://oembujliswqueosgdjtu.supabase.co/functions/v1/stripe-paiement';
 const MOIS = { mois: 1, trim: 3, an: 12 }, REMISE = { mois: 0, trim: 1 / 12, an: 2 / 12 };
 const $ = (id) => document.getElementById(id);
 // Montant en euros : sans décimales quand c'est rond, sinon 2 décimales (ex. 82,50 €)
-const eur = (n) => (Math.abs(n - Math.round(n)) < 0.005 ? Math.round(n).toLocaleString('fr-FR') : n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + ' €';
+// Jamais de demi-centime : arrondi au centime SUPÉRIEUR (décision Julien, 17 déc. 2026), comme les prix Stripe
+const auCentimeSup = (n) => Math.ceil(n * 100 - 1e-6) / 100;
+const eur = (x) => { const n = auCentimeSup(x); return (Math.abs(n - Math.round(n)) < 0.005 ? Math.round(n).toLocaleString('fr-FR') : n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) + ' €'; };
 let qui = 'solo', duree = 'mois', n = 2;
 
 const licences = () => (qui === 'equipe' ? n : 1);
@@ -288,6 +291,15 @@ const pleinMensuel = () => (qui === 'equipe' ? equipeMois(n) : PLEIN);
 function paliers() {
   const r = 1 - REMISE[duree], base = pleinMensuel();
   return [base * (L1 / PLEIN) * r, base * (L2 / PLEIN) * r, base * r];
+}
+// Montant réellement FACTURÉ par période, calculé comme Stripe : prix de chaque licence
+// arrondi au centime supérieur, puis additionné. coef = lancement (0,5 / 0,75 / 1 ; 0,625 = 1re année en annuel).
+function facture(coef) {
+  const periode = MOIS[duree] * (1 - REMISE[duree]);
+  const parLicence = (prix) => auCentimeSup(prix * coef * periode);
+  const k = licences();
+  if (qui !== 'equipe') return parLicence(PLEIN);
+  return parLicence(120) + parLicence(102) * Math.min(Math.max(k - 1, 0), 4) + parLicence(90) * Math.max(k - 5, 0);
 }
 const palier = (q, p, actif) => `<div class="palier${actif ? ' actif' : ''}"><span class="p">${eur(p)} <small>/ mois</small></span><span class="q">${q}</span></div>`;
 
@@ -309,9 +321,9 @@ function rendre() {
   }
   $('chiffre').textContent = eur(p1);
   if (duree === 'an') {
-    $('sous-prix').innerHTML = `<strong>${eur((p1 + p2) * 6)}</strong> facturés pour la 1re année, puis ${eur(p3 * 12)} / an`;
+    $('sous-prix').innerHTML = `<strong>${eur(facture(0.625))}</strong> facturés pour la 1re année, puis ${eur(facture(1))} / an`;
   } else if (duree === 'trim') {
-    $('sous-prix').innerHTML = `<strong>${eur(p1 * 3)}</strong> facturés par trimestre, 1 mois offert par an`;
+    $('sous-prix').innerHTML = `<strong>${eur(facture(0.5))}</strong> facturés par trimestre, 1 mois offert par an`;
   } else {
     $('sous-prix').innerHTML = qui === 'equipe' ? `soit ${eur(p1 / k)} / mois par coach, sans engagement` : `au lieu de ${eur(PLEIN)} / mois, sans engagement`;
   }
@@ -324,37 +336,45 @@ function rendre() {
 // Récap de la fenêtre + e-mail pré-rempli avec la formule choisie
 function rendreFenetre() {
   const [p1, p2, p3] = paliers(), k = licences();
-  const premier = duree === 'an' ? (p1 + p2) * 6 : p1 * MOIS[duree];
+  const premier = facture(duree === 'an' ? 0.625 : 0.5);
   const nomDuree = { mois: 'mensuel', trim: 'trimestriel', an: 'annuel' }[duree];
   const formule = `${qui === 'equipe' ? `Reha Équipe (${k} coachs)` : 'Reha Coach'} · ${nomDuree}`;
   const suite = duree === 'an'
-    ? `Ensuite ${eur(p3 * 12)} par an.`
-    : `Puis ${eur(p1 * MOIS[duree])} jusqu'au 6e mois, ${eur(p2 * MOIS[duree])} jusqu'au 12e, puis ${eur(p3 * MOIS[duree])} par ${duree === 'trim' ? 'trimestre' : 'mois'}.`;
+    ? `Ensuite ${eur(facture(1))} par an.`
+    : `Puis ${eur(facture(0.5))} jusqu'au 6e mois, ${eur(facture(0.75))} jusqu'au 12e, puis ${eur(facture(1))} par ${duree === 'trim' ? 'trimestre' : 'mois'}.`;
   $('f-formule').textContent = formule;
   $('f-prix').textContent = eur(premier);
   $('f-total').textContent = eur(premier);
   $('f-suite').textContent = suite;
-  const corps = [
-    'Bonjour,', '',
-    "Je souhaite essayer Reha pendant 7 jours.", '',
-    `Formule : ${formule}`,
-    `Premier paiement après l'essai : ${eur(premier)}`,
-    '',
-    'Nom :', 'Téléphone :', 'Nombre de clients suivis :', '',
-    'Merci !',
-  ].filter((l) => l !== null).join('\n');
-  // Reha Coach en MENSUEL = paiement en ligne Stripe (essai 7 j, carte ou IBAN, rien débité pendant l'essai).
-  // Les autres formules (trimestriel, annuel, Équipe) n'ont pas encore de lien Stripe : demande par e-mail.
-  if (qui === 'solo' && duree === 'mois') {
-    $('envoyer').href = LIEN_ESSAI_STRIPE;
-    $('envoyer').textContent = 'Commencer mon essai gratuit';
-    $('f-aide').textContent = "Paiement sécurisé par Stripe. Rien n'est débité pendant les 7 jours d'essai, et tu peux résilier en ligne à tout moment. On crée ton espace coach sous 24 h.";
-  } else {
-    $('envoyer').href = 'mailto:contact@reha.coach?subject=' + encodeURIComponent('Essai gratuit Reha · ' + formule) + '&body=' + encodeURIComponent(corps);
-    $('envoyer').textContent = 'Envoyer ma demande';
-    $('f-aide').textContent = "Ta messagerie s'ouvre avec ta formule déjà écrite : ajoute ton nom et ton téléphone, on crée ton espace coach et on te recontacte sous 48 h. Rien n'est payé maintenant.";
+  $('envoyer').textContent = 'Commencer mon essai gratuit';
+  $('f-aide').textContent = qui === 'equipe'
+    ? "Paiement sécurisé par Stripe. Rien n'est débité pendant les 7 jours d'essai. Sur la page de paiement, indique les e-mails de tes coachs : chacun reçoit son accès automatiquement."
+    : "Paiement sécurisé par Stripe. Rien n'est débité pendant les 7 jours d'essai, et tu peux résilier en ligne à tout moment. Tu reçois ton accès par e-mail dans la foulée.";
+}
+
+// Ouvre la page de paiement Stripe de la formule choisie
+async function payer(e) {
+  e.preventDefault();
+  const bouton = $('envoyer');
+  if (bouton.getAttribute('aria-busy') === 'true') return;
+  bouton.setAttribute('aria-busy', 'true');
+  bouton.textContent = 'Ouverture du paiement…';
+  try {
+    const rep = await fetch(FONCTION_PAIEMENT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ formule: qui === 'equipe' ? 'equipe' : 'coach', duree, licences: licences() }),
+    });
+    const { url } = await rep.json();
+    if (!url) throw new Error('pas de lien');
+    location.href = url;
+  } catch {
+    bouton.removeAttribute('aria-busy');
+    bouton.textContent = 'Commencer mon essai gratuit';
+    $('f-aide').textContent = "Le paiement n'a pas pu s'ouvrir. Réessaie dans un instant, ou écris-nous à contact@reha.coach.";
   }
 }
+$('envoyer').addEventListener('click', payer);
 
 document.querySelectorAll('[data-duree]').forEach((b) => b.addEventListener('click', () => { duree = b.dataset.duree; rendre(); }));
 document.querySelectorAll('[data-qui]').forEach((b) => b.addEventListener('click', () => { qui = b.dataset.qui; rendre(); }));
