@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merci · Reha</title>
+<meta name="description" content="Ton essai Reha commence.">
+<meta name="robots" content="noindex">
+<style>
+  /* Même identité que la page Support : nuit verte + émeraude. */
+  :root {
+    --bg: #050F0D;
+    --bg-aurora1: rgba(77, 223, 184, 0.16);
+    --bg-aurora2: rgba(18, 214, 160, 0.08);
+    --text: #E7E9EA;
+    --text-2: #9BA3AC;
+    --card: rgba(21, 23, 26, 0.52);
+    --border: rgba(255, 255, 255, 0.14);
+    --accent: #12D6A0;
+    --on-accent: #02130E;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(640px 420px at 12% -8%, var(--bg-aurora1), transparent 65%),
+      radial-gradient(720px 480px at 100% 4%, var(--bg-aurora2), transparent 70%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 44px 22px 80px; }
+  .kicker { color: var(--accent); font-size: 13px; font-weight: 800; letter-spacing: 2px; }
+  h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.4px; margin: 8px 0 4px; text-wrap: balance; }
+  .meta { color: var(--text-2); font-size: 13.5px; margin: 0 0 30px; }
+  h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.2px; margin: 36px 0 10px; text-wrap: balance; }
+  p { margin: 10px 0; }
+  ul { margin: 10px 0; padding-left: 22px; }
+  li { margin: 6px 0; }
+  li::marker { color: var(--accent); }
+  a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+  .brief { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px 22px; }
+  .brief h2 { margin-top: 2px; }
+  .bouton { display: inline-block; background: var(--accent); color: var(--on-accent); font-weight: 700; border-radius: 14px; padding: 13px 22px; margin: 8px 0 4px; }
+  .bouton:hover, .bouton:focus-visible { text-decoration: none; filter: brightness(1.08); }
+  .petit { color: var(--text-2); font-size: 13.5px; }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--text-2); font-size: 13.5px; }
+  .champ { display:block; width:100%; margin:10px 0; padding:13px 14px; border-radius:12px; border:1px solid var(--border); background:rgba(0,0,0,.25); color:var(--text); font-size:16px; }
+  .erreur { color:#FF6B5E; font-size:14px; }
+  button.bouton { border:0; font-size:15.5px; cursor:pointer; }
+  .bouton + .bouton { margin-left:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">REHA · ESPACE COACH</div>
+  <h1>Merci, ton essai commence ! 🎉</h1>
+  <p class="meta">Rien n'est débité pendant les 7 jours d'essai.</p>
+  <div class="brief">
+    <h2>Et maintenant ?</h2>
+    <ul>
+      <li>Tu reçois dans quelques minutes un e-mail <strong>« Bienvenue sur Reha »</strong> pour choisir ton mot de passe (pense à regarder dans les indésirables).</li>
+      <li>Tu télécharges l'app Reha et tu te connectes : ton espace coach est prêt.</li>
+      <li>Tu as déjà un compte Reha avec cet e-mail ? Il est passé coach : connecte-toi comme d'habitude.</li>
+      <li>Offre Équipe : tes coachs reçoivent le même e-mail.</li>
+    </ul>
+    <p class="petit">Factures, carte, résiliation : tout est sur <a href="/abonnement/">Gérer mon abonnement</a>.</p>
+  </div>
+  <footer>
+    Reha · <a href="/">reha.coach</a> · <a href="/coachs/">Offre coachs</a> · <a href="mailto:contact@reha.coach">contact@reha.coach</a>
+  </footer>
+</div>
+</body>
+</html>
